@@ -24,6 +24,8 @@
 
 <p align="center">
   <a href="#跑起来">跑起来</a> ·
+  <a href="#本地运行与使用">本地运行</a> ·
+  <a href="docs/使用手册.md">使用手册</a> ·
   <a href="docs/customize.md">改成你的行业</a> ·
   <a href="#它是怎么工作的">它是怎么工作的</a> ·
   <a href="#文档">文档</a> ·
@@ -127,6 +129,59 @@ docker compose up -d --build
 
 站点跑起来后，打开 `/agent` 可以复制 MCP、RSS 或 API 的接入方式；只能读网页的 Agent 从 `/api/v1/agent` 开始；接口说明在 `/openapi-v1.json`。
 
+## 本地运行与使用
+
+本仓库当前已改造成 **「PyAI 热点」**：盯 Python 与 AI 的框架、工具链、高价值新闻与技术方向的行业热点站（29 个示范信源、6 个分类、86 个主题，站名、评分标准、提示词和模型配置都在 `site/`、`industry/` 里）。完整步骤、运维与定制说明见 [使用手册](docs/使用手册.md)。
+
+**前置条件**：Node.js 24.22 及以上、PostgreSQL 16 或 17（或 Docker），以及一个 OpenAI 兼容的模型 API Key（只有让 worker 真正处理内容时才需要）。
+
+本机默认 `node` 是 v22，先切换到已装好的 v26：
+
+```bash
+export PATH="$HOME/.nvm/versions/node/v26.15.0/bin:$PATH"
+cd /Users/xiongneng/workspace/AIHOT
+```
+
+**方式一：Docker Compose**
+
+```bash
+node scripts/init-env.ts --llm-key <你的模型 API Key>
+docker compose up -d --build
+```
+
+**方式二：不用 Docker（本机直跑）**
+
+```bash
+# 1. 配置：生成 .env 并填好随机密钥，然后在 .env 加上 DATABASE_URL=postgres://用户名@127.0.0.1:5432/pyaihot
+node scripts/init-env.ts --llm-key <你的模型 API Key>
+
+# 2. 建库（例如 createdb pyaihot）、迁移、导入示范信源
+node --env-file=.env scripts/migrate.ts
+node --env-file=.env scripts/seed.ts
+
+# 3. 构建网页
+npm run build -w @aihot/web
+
+# 4. 终端 A：启动网页与 API（端口 3000）
+NODE_ENV=production API_PORT=3000 node --env-file=.env apps/api/src/main.ts
+
+# 5. 终端 B：启动 worker（抓信源、调模型、出日报）
+NODE_ENV=production node --env-file=.env apps/worker/src/main.ts
+```
+
+打开 <http://localhost:3000>。页面能打开但列表为空是正常的：worker 启动、`.env` 里填了 `LLM_API_KEY`、并把安全阀 `COLLECT_ENABLED`、`MODEL_CALLS_ENABLED` 设为 `true` 后才会产生内容，首次导入的几十个信源大约半小时处理完。
+
+**验证与查看**
+
+```bash
+curl http://localhost:3000/api/health          # 健康检查
+node scripts/smoke.ts --base http://localhost:3000   # 站点 29 项自检
+```
+
+日常入口：`/` 首页精选、`/all` 全部动态、`/hot` 热点、`/daily` 日报、`/topics` 主题、`/agent` 接入说明、`/feed.xml` 精选 RSS。本版本已没有网页后台，信源、模型、反馈、通知等运维通过 `packages/backend/src/admin/` 下的后端函数（如 `listSources`、`updateSource`、`fetchNow`）以及 `.env` 操作，示例见手册第 5 节。
+
+当前这台机器上的临时预览方式（嵌入式 PostgreSQL，数据在 `/tmp`，只适合临时试用；长期运行请用 Docker 或正式安装的 PostgreSQL）见 [使用手册](docs/使用手册.md) 第 3.C 节。
+
 ## 把它改成你的行业
 
 最省事的办法：打开你的 Agent（Claude Code、Codex 都可以），把这个仓库交给它，然后说：
@@ -157,6 +212,7 @@ docker compose up -d --build
 | 文档 | 内容 |
 |---|---|
 | [把它改成你的行业](docs/customize.md) | 站名、分类、主题、信源、提示词、门槛、模型、品牌，一步一步来 |
+| [使用手册](docs/使用手册.md) | 本地/Docker 启动、日常运维、信源与模型操作、校准、备份、排障与上线检查清单 |
 | [信源](docs/sources.md) | 六种信源怎么配，分级和全文，抓取频率，旧文和存档，固定起点 `publishedAfter`，外部推送接口 |
 | [精选与校准](docs/selection.md) | 一条资料怎么变成精选、怎么编进日报周报月报，怎么用自己的样本校准 |
 | [事件归组与关系评测](docs/grouping.md) | 事件关系怎么判断，怎么用自己标注的成对样本评测 |

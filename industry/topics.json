@@ -2,18 +2,18 @@
   "groups": [
     {
       "key": "company",
-      "name": "公司与模型",
-      "blurb": "追踪重点公司的模型发布、产品变化与动向"
+      "name": "公司与项目",
+      "blurb": "追踪重点 AI 公司和 Python AI 框架项目的发布与动向"
     },
     {
       "key": "field",
       "name": "技术方向",
-      "blurb": "按技术方向深挖：Agent、多模态、具身智能……"
+      "blurb": "按技术方向深挖：Agent、RAG、工具调用、部署工程……"
     },
     {
       "key": "genre",
       "name": "内容类型",
-      "blurb": "按内容形式看：新模型、论文、教程、观点……"
+      "blurb": "按内容形式看：框架更新、模型发布、论文、教程、观点……"
     }
   ],
   "topics": [
@@ -60,7 +60,9 @@
       "name": "月之暗面 / Kimi",
       "group": "company",
       "entityId": "kimi",
-      "aliases": ["Kimi / 月之暗面"],
+      "aliases": [
+        "Kimi / 月之暗面"
+      ],
       "definition": "月之暗面的 Kimi 产品迭代、K 系列开源模型与长文本能力进展。"
     },
     {
@@ -478,13 +480,99 @@
       "definition": "AMD Instinct AI 加速卡、ROCm 开源软件栈，以及与各大 AI 实验室的算力合作动态。"
     },
     {
+      "slug": "langchain",
+      "name": "LangChain / LangGraph",
+      "group": "company",
+      "entityId": "langchain",
+      "aliases": [
+        "LangChain",
+        "LangGraph",
+        "LangSmith"
+      ],
+      "definition": "LangChain、LangGraph、LangSmith 等 Agent 编排与可观测框架的版本更新、新能力和生态动向。"
+    },
+    {
+      "slug": "llama-index",
+      "name": "LlamaIndex",
+      "group": "company",
+      "entityId": "llama-index",
+      "aliases": [
+        "LlamaIndex",
+        "llama_index"
+      ],
+      "definition": "LlamaIndex 的 RAG、文档解析与 Agent 工作流框架更新、生态集成和公司动向。"
+    },
+    {
+      "slug": "pydantic",
+      "name": "Pydantic / Pydantic AI",
+      "group": "company",
+      "entityId": "pydantic",
+      "aliases": [
+        "Pydantic",
+        "Pydantic AI",
+        "pydantic-ai"
+      ],
+      "definition": "Pydantic 与 Pydantic AI 的类型化数据校验、结构化输出和 Agent 框架版本更新与实践。"
+    },
+    {
+      "slug": "pytorch",
+      "name": "PyTorch",
+      "group": "company",
+      "entityId": "pytorch",
+      "aliases": [
+        "PyTorch",
+        "torch"
+      ],
+      "definition": "PyTorch 核心版本、分布式训练、编译与推理生态的发布、性能改进和社区动向。"
+    },
+    {
+      "slug": "vllm",
+      "name": "vLLM",
+      "group": "company",
+      "entityId": "vllm",
+      "aliases": [
+        "vLLM"
+      ],
+      "definition": "vLLM 推理引擎的新版本、模型支持、吞吐优化与部署实践。"
+    },
+    {
+      "slug": "ollama",
+      "name": "Ollama",
+      "group": "company",
+      "entityId": "ollama",
+      "aliases": [
+        "Ollama"
+      ],
+      "definition": "Ollama 本地模型运行工具的版本更新、模型支持与本地部署生态。"
+    },
+    {
+      "slug": "litellm",
+      "name": "LiteLLM",
+      "group": "company",
+      "entityId": "litellm",
+      "aliases": [
+        "LiteLLM"
+      ],
+      "definition": "LiteLLM 多模型网关与统一 API 调用的版本更新、provider 支持和成本治理能力。"
+    },
+    {
+      "slug": "dspy",
+      "name": "DSPy",
+      "group": "company",
+      "entityId": "dspy",
+      "aliases": [
+        "DSPy"
+      ],
+      "definition": "DSPy 声明式提示与 LLM 程序优化框架的版本更新、优化器和实战案例。"
+    },
+    {
       "slug": "agent",
       "name": "Agent 智能体",
       "group": "field",
       "tags": [
         "Agent"
       ],
-      "definition": "能自己拆任务、调工具、把活干完的智能体，涵盖 Claude Code、Manus 等产品、框架与评测。"
+      "definition": "能自己拆任务、调工具、把活干完的智能体，重点看 Python 生态的 Agent 框架、运行循环、工具调用（MCP）与评测。"
     },
     {
       "slug": "coding",
@@ -493,7 +581,7 @@
       "tags": [
         "编码"
       ],
-      "definition": "AI 编程助手、Vibe Coding 实践、代码模型评测，以及软件开发方式的变化。"
+      "definition": "AI 编程助手、Python 代码生成与重构、Vibe Coding 实践、代码模型评测，以及软件开发方式的变化。"
     },
     {
       "slug": "reasoning",
@@ -566,7 +654,7 @@
         "开源生态",
         "开源/仓库"
       ],
-      "definition": "开放权重、可下载自部署的模型，以及开源框架和 GitHub 上走红的 AI 项目。"
+      "definition": "开放权重模型、可下载自部署的 Python AI 框架，以及 GitHub 上走红的 AI 项目。"
     },
     {
       "slug": "engineering",
@@ -575,7 +663,7 @@
       "tags": [
         "部署/工程"
       ],
-      "definition": "把大模型跑得更快、更省钱的工程实践：推理加速、显存优化、服务部署与基础设施。"
+      "definition": "把大模型接入 Python 应用并跑得更快、更省钱的工程实践：推理服务（vLLM、Ollama）、显存与量化、部署与可观测。"
     },
     {
       "slug": "data-training",
@@ -602,7 +690,7 @@
       "tags": [
         "MCP/工具调用"
       ],
-      "definition": "让模型连上外部软件和数据的 MCP 协议、工具调用（Function Calling）及各类生态集成。"
+      "definition": "让模型连上外部软件和数据的 MCP 协议、工具调用（Function Calling）及 Python SDK 与生态集成。"
     },
     {
       "slug": "rag",
@@ -611,7 +699,7 @@
       "tags": [
         "RAG"
       ],
-      "definition": "让模型先查资料再作答的检索增强生成技术：向量库、文档解析、知识库架构与评测实践。"
+      "definition": "让模型先查资料再作答的检索增强生成技术：LangChain/LlamaIndex 等框架、向量库、文档解析、知识库架构与评测实践。"
     },
     {
       "slug": "search",
@@ -623,13 +711,40 @@
       "definition": "用大模型改写信息获取方式的 AI 搜索产品、深度研究（Deep Research）与联网检索能力进展。"
     },
     {
+      "slug": "frameworks",
+      "name": "Python AI 框架",
+      "group": "field",
+      "tags": [
+        "框架"
+      ],
+      "definition": "用 Python 构建 AI 应用的框架与库：Agent 编排、RAG、结构化输出、工作流与工具调用框架的重要更新和选型参考。"
+    },
+    {
+      "slug": "toolchain",
+      "name": "工具链与工程",
+      "group": "field",
+      "tags": [
+        "工具链"
+      ],
+      "definition": "围绕 Python AI 开发的工具链：包管理、依赖与类型检查、评测与可观测、调试、部署与运维实践。"
+    },
+    {
+      "slug": "python",
+      "name": "Python 生态",
+      "group": "field",
+      "tags": [
+        "Python"
+      ],
+      "definition": "与 AI 开发相关的 Python 语言、打包、性能、类型系统和核心库变化。"
+    },
+    {
       "slug": "model-releases",
       "name": "模型发布",
       "group": "genre",
       "tags": [
         "模型发布"
       ],
-      "definition": "各家新模型发布、开源权重上线，以及重点版本的能力和价格变化。"
+      "definition": "各家新模型发布、开源权重上线，以及影响 Python 应用开发的 API、能力和价格变化。"
     },
     {
       "slug": "product-updates",
@@ -638,7 +753,7 @@
       "tags": [
         "产品更新"
       ],
-      "definition": "AI 应用和工具的功能上新、改版与定价调整——看谁家的产品更好用或更贵了。"
+      "definition": "AI 应用和开发工具的功能上新、框架版本升级、改版与定价调整——看谁家的工具更好用或更贵了。"
     },
     {
       "slug": "papers",
@@ -656,7 +771,7 @@
       "tags": [
         "评测/基准"
       ],
-      "definition": "各大模型的第三方评测成绩、榜单变动，以及评测方法本身的争议。"
+      "definition": "模型与 Python AI 框架、Agent 的第三方评测成绩、榜单变动，以及评测方法本身的争议。"
     },
     {
       "slug": "tutorials",
@@ -665,7 +780,7 @@
       "tags": [
         "教程/实践"
       ],
-      "definition": "上手就能用的实操文章：提示词写法、工作流搭建、工具用法与真实踩坑经验。"
+      "definition": "上手就能用的 Python 实操文章：提示词、Agent/RAG 工作流、框架用法与真实踩坑、迁移经验。"
     },
     {
       "slug": "opinions",
@@ -683,7 +798,7 @@
       "tags": [
         "现象/趋势"
       ],
-      "definition": "AI 正在带来的变化：新的使用方式、刚冒头的能力，以及对行业和社会的影响。"
+      "definition": "AI 与 Python 生态正在带来的变化：新的开发范式、刚冒头的能力，以及对行业和开发者的影响。"
     },
     {
       "slug": "industry",
@@ -702,6 +817,15 @@
         "政策/监管"
       ],
       "definition": "各国关于 AI 的法规立法、算力与模型出口管制，以及全球治理动向。"
+    },
+    {
+      "slug": "framework-releases",
+      "name": "框架与工具更新",
+      "group": "genre",
+      "tags": [
+        "框架/工具链"
+      ],
+      "definition": "Python AI 框架、库、SDK 与工具链的版本发布、重要功能更新和开源动态。"
     }
   ]
 }

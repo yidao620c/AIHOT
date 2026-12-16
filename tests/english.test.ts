@@ -652,7 +652,7 @@ test("a historical daily with a renamed section still resolves English labels vi
     highlights: [item],
     sections: [
       { key: "ai-models", label: "历史旧模型栏目", items: [entry] },
-      { label: "产品发布/更新", items: [entry] },
+      { label: "框架与工具更新", items: [entry] },
     ],
     flashes: [],
     metrics: { totalEvents: 1 },
@@ -663,16 +663,16 @@ test("a historical daily with a renamed section still resolves English labels vi
 
   const webDaily = await get("/api/site/en/reports/daily/2099-01-04");
   assert.equal(webDaily.sections[0].label, "Model releases & updates");
-  assert.equal(webDaily.sections[1].label, "Product launches & updates");
+  assert.equal(webDaily.sections[1].label, "Frameworks & tools updates");
 
   const v1 = await get("/api/v1/dailies/2099-01-04?lang=en");
   assert.equal(v1.report.sections[0].label, "Model releases & updates");
-  assert.equal(v1.report.sections[1].label, "Product launches & updates");
+  assert.equal(v1.report.sections[1].label, "Frameworks & tools updates");
   assert.equal("key" in v1.report.sections[0], false, "internal section key must not leak onto v1 JSON");
 
   const agentMd = await text("/api/v1/agent/daily/2099-01-04?lang=en");
   assert.ok(agentMd.includes("Model releases & updates"), agentMd);
-  assert.ok(agentMd.includes("Product launches & updates"), agentMd);
+  assert.ok(agentMd.includes("Frameworks & tools updates"), agentMd);
   assert.ok(!agentMd.includes("历史旧模型栏目"));
 
   const mcp = await tool(MCP_TOOL_NAMES.daily, { date: "2099-01-04", lang: "en" });
@@ -683,7 +683,7 @@ test("a historical daily with a renamed section still resolves English labels vi
   const feed = await text("/en/feed/daily.xml");
   const issueXml = feed.split("<item>").find((x) => x.includes("/en/daily/2099-01-04<")) ?? "";
   assert.ok(issueXml.includes("Model releases &amp; updates"), issueXml);
-  assert.ok(issueXml.includes("Product launches &amp; updates"), issueXml);
+  assert.ok(issueXml.includes("Frameworks &amp; tools updates"), issueXml);
   assert.ok(!issueXml.includes("历史旧模型栏目"));
 });
 

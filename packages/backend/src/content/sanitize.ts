@@ -122,6 +122,9 @@ export function sanitizeBody(html: string, baseUrl?: string): string {
 
 let lastNormalized: WeakRef<{ html: string; $: cheerio.CheerioAPI }> | undefined;
 const BLOCK_TAGS = new Set(["p", "h2", "h3", "h4", "h5", "ul", "ol", "li", "blockquote", "pre", "table", "figure", "hr", "dl", "picture", "video"]);
+/** Format characters (zero-width space and joiners, directional marks) are not whitespace to trim: text of only these reads as blank. */
+const INVISIBLE = /\p{Cf}/gu;
+const hasVisibleText = (text: string) => text.replace(INVISIBLE, "").trim() !== "";
 
 /**
  * Re-parses the sanitised HTML the way browsers do: a block element closes an open paragraph, so
@@ -135,9 +138,12 @@ export function normalizeBlocks(html: string): string {
   for (const tag of ["a", "p"]) {
     $(tag).each((_, el) => {
       const node = $(el);
-      if (!node.text().trim() && !node.find("img, video, picture").length) node.remove();
+      if (!hasVisibleText(node.text()) && !node.find("img, video, picture").length) node.remove();
     });
   }
+  $("code").each((_, el) => {
+    if (!$(el).closest("pre").length && !hasVisibleText($(el).text())) $(el).remove();
+  });
   // The frame around a linked picture (<a><div><picture>) became a paragraph, which Markdown cannot
   // hold inside a link; paragraphs of text in a link stay.
   $("a p").each((_, el) => {

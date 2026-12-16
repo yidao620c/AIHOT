@@ -13,11 +13,11 @@
  */
 export const CATEGORIES = [
   { key: "ai-models", tagColor: "indigo", label: "模型", feedLabel: "AI 模型", section: "模型发布/更新", guide: "模型本身的发布、版本、权重开放、能力或价格变化，以及既有榜单上的模型成绩。公布一次跑分不是发布新基准，也不是教程。" },
-  { key: "ai-products", tagColor: "turquoise", label: "产品", feedLabel: "AI 产品", section: "产品发布/更新", guide: "可使用的 AI 产品、功能、应用、工具、API、平台和工程组件的发布更新。模型厂商发布的推理框架、算子库、硬件适配组件仍是产品，不能因为厂商名归成模型。" },
+  { key: "ai-products", tagColor: "turquoise", label: "框架工具", feedLabel: "Python AI 框架与工具", section: "框架与工具更新", guide: "可安装、可调用的 AI 应用开发框架、库、SDK、工具链、Agent/编排/RAG/评测/可观测/部署组件、API 服务的发布或重要版本更新。Python 生态优先；发布模型权重归模型，纯用法讲解归教程。" },
   { key: "industry", tagColor: "orange", label: "行业", feedLabel: "行业动态", section: "行业动态", guide: "已发生的公司经营、融资并购、人事、合作、诉讼、政策、真实安全事故及调查进展。新闻由当事人发帖、带有态度，也不因此变成观点。" },
   { key: "paper", tagColor: "violet", label: "论文", feedLabel: "论文", section: "论文研究", guide: "以新研究方法、实验设计与发现为核心的论文、技术报告、新基准或研究数据集。系统性红队实验属于研究；既有榜单成绩归模型，真实事故的新闻调查归行业。" },
-  { key: "tip", tagColor: "green", label: "教程", section: "技巧与观点", guide: "读者可以照着使用的方法、提示词、工具用法、工程实践复盘与技术讲解。重点是可复用的做法；单纯发布工具归产品，只有态度和预测而无做法归观点。", commentary: true },
-  { key: "opinion", tagColor: "purple", label: "观点", section: "技巧与观点", guide: "重点是作者的解释、判断、主张、预测、评论或访谈观点。讨论市场不自动归行业，作者是名人不自动归观点。", commentary: true },
+  { key: "tip", tagColor: "green", label: "教程", section: "教程与观点", guide: "读者可以照着使用的方法、提示词、工具用法、Python 代码示例、工程实践复盘与技术讲解。重点是可复用的做法；单纯发布框架或工具归框架工具，只有态度和预测而无做法归观点。", commentary: true },
+  { key: "opinion", tagColor: "purple", label: "观点", section: "教程与观点", guide: "重点是作者的解释、判断、主张、预测、评论或访谈观点。讨论市场不自动归行业，作者是名人不自动归观点。", commentary: true },
 ] as const satisfies ReadonlyArray<{ key: string; tagColor: string; label: string; feedLabel?: string; section: string; guide: string; commentary?: true }>;
 
 /**
@@ -28,7 +28,7 @@ export const CATEGORIES = [
 export const RELEASE: { category: string; tag: string; unit: string } | null = { category: "ai-models", tag: "模型发布", unit: "个新模型" };
 
 /** 周报月报的总述可以直接写、不必在报道里找到出处的行业通用词（小写）。站名会自动算进去。 */
-export const PLAIN_TERMS: readonly string[] = ["ai", "api", "llm", "gpu", "agi", "ceo", "ipo"];
+export const PLAIN_TERMS: readonly string[] = ["ai", "api", "llm", "gpu", "agi", "sdk", "cli", "python", "rag", "mcp", "ceo", "ipo"];
 
 /**
  * 内容理解一步给每篇资料判的“内容类型”（写在 prompts/content-understanding.md 里，改了类型要同步改那份提示词）。
@@ -40,17 +40,18 @@ export const ITEM_TYPES = ["model_release", "product_launch", "tool_or_prompt", 
 
 /** 每篇资料的第一个标签必须是这些“分类标签”之一。 */
 export const CATEGORY_TAGS = [
-  "产品更新", "模型发布", "论文/研究", "开源/仓库", "教程/实践", "现象/趋势", "大佬观点", "评测/基准", "安全/对齐", "行业动态", "政策/监管",
+  "框架/工具链", "产品更新", "模型发布", "论文/研究", "开源/仓库", "教程/实践", "现象/趋势", "大佬观点", "评测/基准", "安全/对齐", "行业动态", "政策/监管",
   "非AI/通用工具", "其他",
 ] as const;
 
 /** 可选的主题标签。 */
 export const TOPIC_TAGS = [
   "Agent", "编码", "推理", "多模态", "语音", "视频", "图像生成", "RAG", "端侧", "数据/训练", "搜索", "部署/工程", "开源生态", "具身智能", "MCP/工具调用",
+  "框架", "工具链", "Python",
 ] as const;
 
 /** 可选的实体标签（公司、机构、平台）。 */
-export const ENTITY_TAGS = ["OpenAI", "Anthropic", "DeepSeek", "DeepMind", "Google", "Meta", "Microsoft", "xAI", "Hugging Face", "GitHub", "arXiv"] as const;
+export const ENTITY_TAGS = ["OpenAI", "Anthropic", "DeepSeek", "DeepMind", "Google", "Meta", "Microsoft", "xAI", "Hugging Face", "LangChain", "LlamaIndex", "Pydantic", "PyTorch", "vLLM", "Ollama", "LiteLLM", "DSPy", "GitHub", "arXiv"] as const;
 
 /** 模型常写的近义词，统一成词表里的写法。 */
 export const TAG_SYNONYMS: Readonly<Record<string, string>> = {
@@ -63,10 +64,12 @@ export const TAG_SYNONYMS: Readonly<Record<string, string>> = {
   产品: "产品更新", 更新: "产品更新", 发布: "模型发布", 模型: "模型发布", 趋势: "现象/趋势", 现象: "现象/趋势", 观点: "大佬观点",
   视频生成: "视频", 非ai: "非AI/通用工具", "non-ai": "非AI/通用工具", 通用工具: "非AI/通用工具", 工程工具: "非AI/通用工具",
   安全扫描: "非AI/通用工具", devops: "非AI/通用工具", 行业: "行业动态", 动态: "行业动态",
+  "框架/工具": "框架/工具链", 工具链框架: "框架/工具链", framework: "框架/工具链", frameworks: "框架/工具链",
 };
 
 /** 网页前端展示的标签名：把内部斜杠写法换成自然短词，null 表示不对读者展示（存储、接口与后台仍保留原标签）。 */
 export const TAG_DISPLAY: Readonly<Record<string, string | null>> = {
+  "框架/工具链": "框架与工具链",
   "论文/研究": "论文",
   "开源/仓库": "开源",
   "教程/实践": "教程",
@@ -139,6 +142,14 @@ export const ENTITIES: Record<string, { name: string; displayTag: string | null;
   waymo: { name: "Waymo", displayTag: null, ownerOnly: true, aliases: ["Waymo"], orgNames: ["Waymo"] },
   amazon: { name: "Amazon / AWS", displayTag: null, ownerOnly: true, aliases: ["Amazon", "AWS", "亚马逊"], orgNames: ["Amazon", "AWS", "Amazon Web Services", "亚马逊"] },
   apple: { name: "Apple", displayTag: null, ownerOnly: true, aliases: ["Apple", "苹果"], orgNames: ["Apple", "苹果"] },
+  langchain: { name: "LangChain", displayTag: "LangChain", aliases: ["LangChain", "LangGraph", "LangSmith", "LangServe"], orgNames: ["LangChain"], otherNames: ["LangChain Blog"] },
+  "llama-index": { name: "LlamaIndex", displayTag: "LlamaIndex", aliases: ["LlamaIndex", "llama_index", "Llama Cloud"], orgNames: ["LlamaIndex", "Llama Index"] },
+  pydantic: { name: "Pydantic", displayTag: "Pydantic", aliases: ["Pydantic", "Pydantic AI", "PydanticAI", "pydantic-ai"], orgNames: ["Pydantic", "Pydantic AI"] },
+  pytorch: { name: "PyTorch", displayTag: "PyTorch", aliases: ["PyTorch", "PyTorch Foundation"], orgNames: ["PyTorch", "PyTorch Foundation"] },
+  vllm: { name: "vLLM", displayTag: "vLLM", aliases: ["vLLM", "vllm"], orgNames: ["vLLM", "vLLM Project"] },
+  ollama: { name: "Ollama", displayTag: "Ollama", aliases: ["Ollama"], orgNames: ["Ollama"] },
+  litellm: { name: "LiteLLM", displayTag: "LiteLLM", aliases: ["LiteLLM", "litellm"], orgNames: ["LiteLLM", "BerriAI"] },
+  dspy: { name: "DSPy", displayTag: "DSPy", aliases: ["DSPy", "dspy"], orgNames: ["DSPy", "Stanford DSPy"] },
 };
 
 /**
@@ -178,6 +189,14 @@ export const IDENTITY_LEXICON: ReadonlyArray<{ id: string; name: string; pattern
   { id: "apple", name: "Apple AI", patterns: [/\bapple\s?(intelligence|silicon|ai)\b|苹果(智能|\s?AI)/i] },
   { id: "amazon", name: "Amazon / AWS", patterns: [/amazon|\baws\b|亚马逊/i] },
   { id: "baidu", name: "百度文心", patterns: [/百度|baidu|文心|\bernie\s?bot\b/i] },
+  { id: "langchain", name: "LangChain", patterns: [/langchain|langgraph|langsmith|langserve/i] },
+  { id: "llama-index", name: "LlamaIndex", patterns: [/llama\s?index|llama_index|llama\s?cloud/i] },
+  { id: "pydantic", name: "Pydantic", patterns: [/pydantic/i] },
+  { id: "pytorch", name: "PyTorch", patterns: [/pytorch|\btorch\b/i] },
+  { id: "vllm", name: "vLLM", patterns: [/\bvllm\b/i] },
+  { id: "ollama", name: "Ollama", patterns: [/\bollama\b/i] },
+  { id: "litellm", name: "LiteLLM", patterns: [/litellm/i] },
+  { id: "dspy", name: "DSPy", patterns: [/\bdspy\b/i] },
 ];
 
 /** 这些域名上的文章，发布方就是对应的公司（托管平台如 GitHub、arXiv 不算）。 */
@@ -193,6 +212,14 @@ export const PUBLISHER_DOMAINS: ReadonlyArray<{ entityId: string; domains: reado
   { entityId: "qwen", domains: ["qwen.ai"] },
   { entityId: "cursor", domains: ["cursor.com"] },
   { entityId: "openrouter", domains: ["openrouter.ai"] },
+  { entityId: "langchain", domains: ["langchain.com", "blog.langchain.com", "blog.langchain.dev"] },
+  { entityId: "llama-index", domains: ["llamaindex.ai"] },
+  { entityId: "pydantic", domains: ["pydantic.dev"] },
+  { entityId: "pytorch", domains: ["pytorch.org"] },
+  { entityId: "vllm", domains: ["vllm.ai", "docs.vllm.ai"] },
+  { entityId: "ollama", domains: ["ollama.com"] },
+  { entityId: "litellm", domains: ["litellm.ai"] },
+  { entityId: "dspy", domains: ["dspy.ai"] },
 ];
 
 /** 原文里的这些写法也算提到了对应公司。 */
@@ -270,6 +297,14 @@ export const GROUPING_PACK = {
     { id: "ai2", pattern: /\bai2\b|allen\s*ai|\ballenai\b|\bolmo\b/i },
     { id: "arena", pattern: /\blmarena\b|\barena\.ai\b|\barena\b/i },
     { id: "typesafe", pattern: /\btypesafe\b|\bjev\b/i },
+    { id: "langchain", pattern: /langchain|langgraph|langsmith/i },
+    { id: "llama-index", pattern: /llama\s?index|llama_index/i },
+    { id: "pydantic", pattern: /pydantic/i },
+    { id: "pytorch", pattern: /pytorch/i },
+    { id: "vllm", pattern: /\bvllm\b/i },
+    { id: "ollama", pattern: /\bollama\b/i },
+    { id: "litellm", pattern: /litellm/i },
+    { id: "dspy", pattern: /\bdspy\b/i },
   ],
   productFamilies: [
     "gpt",
@@ -309,6 +344,14 @@ export const GROUPING_PACK = {
     "seedance",
     "flux",
     "muse(?:\\s+ember)?",
+    "langchain",
+    "langgraph",
+    "llamaindex",
+    "pydantic[\\s-]?ai",
+    "vllm",
+    "ollama",
+    "litellm",
+    "dspy",
   ],
   familyAliases: {
     opus: "claude-opus",

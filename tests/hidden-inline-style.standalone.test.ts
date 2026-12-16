@@ -136,3 +136,33 @@ test("a description is text, never markup", () => {
   assert.match(body.html, /&lt;img src=x onerror=alert\(1\)&gt; &lt;b&gt;bold&lt;\/b&gt;/);
   assert.equal(sanitizeBody(body.html, "https://example.com/article"), body.html, "cleaning it again changes nothing");
 });
+
+// An interface demo or a chart built from divs and spans, marked [role=img] with its text alternative: the
+// words inside are the widget's states and labels, not article prose (langchain.com's Studio demo).
+test("a markup illustration marked role=img outside a figure is left out of the body", () => {
+  const body = readable(page(
+    `<div class="demo" role="img" aria-label="Animated mock of Studio: describe an agent and save it.">` +
+    `<div><span>All agents</span><span>Studio</span><span>Settings</span></div>` +
+    `<div class="panel"><span>Build an agent</span><p>Build me an agent that manages my project.</p></div></div>`,
+  ), "https://example.com/article");
+  assert.ok(body);
+  assert.match(body.text, /research methods/);
+  assert.doesNotMatch(body.text + body.html, /All agents|Build an agent|Animated mock/);
+});
+
+// langchain.com leaves <p>‍<code>‍<br></code></p> between code blocks: zero-width joiners are not whitespace to trim,
+// so a paragraph of them alone survived and showed as a blank code block above the next sentence.
+test("a paragraph holding only invisible characters and an empty code block is dropped", () => {
+  const html = sanitizeBody('<p>Before.</p><p>\u200d<code>\u200d<br></code></p><p>After.</p>');
+  assert.equal(html, "<p>Before.</p><p>After.</p>");
+  assert.equal(sanitizeBody('<p><code>\u200d</code>ICYMI: the release notes.</p>'), "<p>ICYMI: the release notes.</p>", "an empty inline code leaves the sentence it sat in");
+  assert.equal(sanitizeBody("<p>Call <code>run()</code> now.</p>"), "<p>Call <code>run()</code> now.</p>", "inline code with text stays");
+});
+
+test("a role=img holder around a real picture outside a figure keeps the picture", () => {
+  const body = readable(page(
+    `<div role="img" aria-label="Usage chart"><img src="https://example.com/chart.png" alt="Usage chart"></div>`,
+  ), "https://example.com/article");
+  assert.ok(body);
+  assert.deepEqual(body.images.map((image) => image.url), ["https://example.com/chart.png"]);
+});

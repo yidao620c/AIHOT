@@ -154,6 +154,8 @@ test("SelectionValueSchema requires boolean addsValue and non-empty reason, neve
   assert.equal(SelectionValueSchema.safeParse({ addsValue: false }).success, false);
   assert.equal(SelectionValueSchema.safeParse({ addsValue: true, reason: "   " }).success, false);
   assert.equal(SelectionValueSchema.safeParse({ addsValue: true, reason: "不同发生" }).success, true);
+  const long = SelectionValueSchema.parse({ addsValue: true, reason: `  ${"长".repeat(450)}  ` });
+  assert.equal(long.reason.length, 400, "a longer explanation is truncated instead of failing the judgment");
 });
 
 test("same-fact reports remain eligible to replace the representative at ¥0 despite no new information", async () => {

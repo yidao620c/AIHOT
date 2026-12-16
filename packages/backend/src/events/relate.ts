@@ -106,7 +106,9 @@ export const SignalBatchSchema = z.object({
 /** Decoupled Plane 4 selection_value_check schema. */
 export const SelectionValueSchema = z.object({
   addsValue: z.boolean(),
-  reason: z.string().trim().min(1).max(400),
+  // A longer explanation is cut to fit, not a failed judgment: the model's reason ran past the limit
+  // and the whole selection check was retried without ever reading its answer.
+  reason: z.string().trim().min(1).transform((text) => safeSliceCodePoints(text, 400)),
 });
 
 export function describeReport(r: ReportView, label: string, extra = "", summaryLimit = 300, bodyLimit = GROUP_BODY_CHARS): string {

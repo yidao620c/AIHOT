@@ -7,21 +7,23 @@ type CategoryKey = (typeof CATEGORIES)[number]["key"];
 /** 类别：筛选标签、分类 RSS 标题、日报栏目。 */
 export const CATEGORY_EN: Record<CategoryKey, { label: string; feedLabel: string; section: string }> = {
   "ai-models": { label: "Models", feedLabel: "AI Models", section: "Model releases & updates" },
-  "ai-products": { label: "Products", feedLabel: "AI Products", section: "Product launches & updates" },
+  "ai-products": { label: "Frameworks & tools", feedLabel: "Python AI frameworks & tools", section: "Frameworks & tools updates" },
   industry: { label: "Industry", feedLabel: "Industry News", section: "Industry news" },
   paper: { label: "Papers", feedLabel: "Papers", section: "Research papers" },
-  tip: { label: "Tutorials", feedLabel: "Tutorials", section: "Tips & opinions" },
-  opinion: { label: "Opinion", feedLabel: "Opinion", section: "Tips & opinions" },
+  tip: { label: "Tutorials", feedLabel: "Tutorials", section: "Tutorials & opinions" },
+  opinion: { label: "Opinion", feedLabel: "Opinion", section: "Tutorials & opinions" },
 };
 
 /** 标签（含 TAG_DISPLAY 里给读者看的短词）。 */
 export const TAG_EN: Record<string, string> = {
+  "框架/工具链": "Frameworks & toolchains", 框架与工具链: "Frameworks & toolchains",
   产品更新: "Product updates", 模型发布: "Model releases", "论文/研究": "Research", 论文: "Papers", "开源/仓库": "Open source", 开源: "Open source",
   "教程/实践": "Tutorials", 教程: "Tutorials", "现象/趋势": "Trends", 趋势: "Trends", 大佬观点: "Opinion", "评测/基准": "Benchmarks", 评测: "Benchmarks",
   "安全/对齐": "Safety", 安全: "Safety", 行业动态: "Industry", "政策/监管": "Policy", 政策: "Policy", "非AI/通用工具": "General tools", 其他: "Other",
   Agent: "Agents", 编码: "Coding", 推理: "Reasoning", 多模态: "Multimodal", 语音: "Voice", 视频: "Video", 图像生成: "Image generation", RAG: "RAG",
   端侧: "On-device", "数据/训练": "Data & training", 数据与训练: "Data & training", 搜索: "Search", "部署/工程": "Engineering", 工程部署: "Engineering",
   开源生态: "Open source", 具身智能: "Embodied AI", "MCP/工具调用": "MCP & tool use", "MCP 与工具调用": "MCP & tool use",
+  框架: "Frameworks", 工具链: "Toolchains", Python: "Python",
 };
 
 /** 主题（topics.json 的 slug）：名字和一句话介绍。 */
@@ -100,13 +102,25 @@ export const TOPIC_EN: Record<string, { name: string; definition: string }> = {
   trends: { name: "Trends", definition: "Patterns across the AI world: adoption, markets and how things are changing." },
   industry: { name: "Industry News", definition: "Funding, deals, people, partnerships, lawsuits and other company news." },
   policy: { name: "Policy & Regulation", definition: "AI laws, regulation, government policy and their effects." },
+  langchain: { name: "LangChain / LangGraph", definition: "Releases, new capabilities and ecosystem news for LangChain, LangGraph, LangSmith and related agent tooling." },
+  "llama-index": { name: "LlamaIndex", definition: "LlamaIndex RAG, document parsing and agent workflow framework releases, integrations and company news." },
+  pydantic: { name: "Pydantic / Pydantic AI", definition: "Pydantic and Pydantic AI releases for typed validation, structured outputs and agent development." },
+  pytorch: { name: "PyTorch", definition: "PyTorch core releases, distributed training, compilation, inference ecosystem and community news." },
+  vllm: { name: "vLLM", definition: "vLLM inference engine releases, model support, throughput improvements and deployment practices." },
+  ollama: { name: "Ollama", definition: "Ollama local model runner releases, model support and local deployment ecosystem." },
+  litellm: { name: "LiteLLM", definition: "LiteLLM multi-model gateway releases, provider support and cost governance features." },
+  dspy: { name: "DSPy", definition: "DSPy declarative prompting and LLM program optimization framework releases, optimizers and case studies." },
+  frameworks: { name: "Python AI Frameworks", definition: "Python frameworks for building AI apps: agents, RAG, structured outputs, workflows and tool calling." },
+  toolchain: { name: "Toolchain & Engineering", definition: "The Python AI toolchain: packaging, typing, evaluation, observability, debugging and deployment." },
+  python: { name: "Python Ecosystem", definition: "Python language, packaging, performance, typing and core library changes relevant to AI development." },
+  "framework-releases": { name: "Framework Releases", definition: "Version releases, important feature updates and open-source news for Python AI frameworks, libraries, SDKs and tools." },
 };
 
 /** 主题分组（topics.json 的 groups）。 */
 export const TOPIC_GROUP_EN: Record<string, { name: string; blurb: string }> = {
-  company: { name: "Companies & Models", blurb: "Follow the key companies: model releases, product changes and moves" },
-  field: { name: "Research Areas", blurb: "Go deep by area: agents, multimodal, embodied AI…" },
-  genre: { name: "Content Types", blurb: "Browse by kind: new models, papers, tutorials, opinion…" },
+  company: { name: "Companies & Projects", blurb: "Follow the key AI companies and Python AI framework projects" },
+  field: { name: "Technical Areas", blurb: "Go deep by area: agents, RAG, tool calling, engineering…" },
+  genre: { name: "Content Types", blurb: "Browse by kind: framework releases, models, papers, tutorials, opinion…" },
 };
 
 /** 日报报头“N 个新模型”。 */

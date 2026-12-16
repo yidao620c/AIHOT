@@ -743,6 +743,21 @@ function dropLayoutClasses(document: Doc) {
   }
 }
 
+/**
+ * A graphic built from the page's own markup and marked [role="img"] outside a figure (an animated
+ * demo of an app interface, a chart drawn with boxes): assistive technology reads the element's text
+ * alternative as the graphic, never the words inside it. Those words are the demo's states, menus and
+ * button labels, not prose; kept, Readability stored them and the translator turned them into paragraphs
+ * of single labels. Inside a figure the drawing rules decide; a holder with a real picture or video is
+ * left for Readability, which keeps that media.
+ */
+function dropMarkupIllustrations(document: Doc) {
+  for (const el of document.querySelectorAll('[role="img"]')) {
+    if (el.closest("figure") || ["img", "picture", "video"].includes(el.localName) || el.querySelector("img, picture, video")) continue;
+    el.remove();
+  }
+}
+
 /** readable() on a page already parsed and checked (contentDocument). Readability changes the document. */
 export function readableDocument(document: Doc, url: string, rules: PageRules = {}): ExtractedBody | null {
   if (isVideoPageUrl(url)) return null;
@@ -758,6 +773,7 @@ export function readableDocument(document: Doc, url: string, rules: PageRules = 
   settleStreamedContent(document);
   settleInlineVisibility(document);
   preserveWidgets(document, rules.preserve ?? []);
+  dropMarkupIllustrations(document);
   describeFigureDrawings(document);
   markScreenReaderLinkText(document);
   showNoscriptPictures(document);
